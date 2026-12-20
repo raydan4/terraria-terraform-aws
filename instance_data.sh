@@ -5,7 +5,9 @@ apt-get install -y unzip
 
 mkdir /home/admin/.ssh
 echo ${authorized_key} >> /home/admin/.ssh/authorized_keys
-chmod -R 600 /home/admin/.ssh
+chown -R admin:admin /home/admin/.ssh
+chmod 700 /home/admin/.ssh
+chmod 600 /home/admin/.ssh/authorized_keys
 
 # Set up terraria server
 useradd -r -md ${terraria_root_dir} terraria
