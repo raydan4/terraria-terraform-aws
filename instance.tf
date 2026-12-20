@@ -73,7 +73,6 @@ resource "aws_instance" "terraria_server" {
   ami = data.aws_ami.debian_ami.id
   instance_type = "t3a.medium"
   associate_public_ip_address = true
-  subnet_id = aws_subnet.terraria_subnet.id
 
   iam_instance_profile = aws_iam_instance_profile.terraria_server_instance_profile.id
 
