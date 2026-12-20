@@ -1,7 +1,7 @@
 data "aws_ami" "debian_ami" {
     most_recent = true
     owners = ["aws-marketplace"]
-    name_regex = "^debian-13-amd64"
+    name_regex = "^debian-13-amd64*"
 
     filter {
       name = "name"
