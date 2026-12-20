@@ -29,6 +29,7 @@ port=${terraria_config_port}
 password=${terraria_config_password}
 secure=${terraria_config_anticheat}
 language=${terraria_config_language}
+upnp=0
 EOF
 chown -R terraria:terraria .
 popd
