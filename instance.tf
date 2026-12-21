@@ -76,6 +76,10 @@ resource "aws_instance" "terraria_server" {
 
   iam_instance_profile = aws_iam_instance_profile.terraria_server_instance_profile.id
 
+  credit_specification {
+    cpu_credits = "standard"
+  }
+
   user_data = templatefile(
     "instance_data.sh",
     {
