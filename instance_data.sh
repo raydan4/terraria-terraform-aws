@@ -1,4 +1,23 @@
 #!/bin/bash
+
+wait_for_credentials() {
+  for i in {1..30}; do
+    if aws sts get-caller-identity >/dev/null 2>&1; then
+      return 0
+    fi
+    echo "Waiting for IAM role credentials... ($i/30)"
+    sleep 2
+  done
+  echo "Timed out waiting for IAM credentials" >&2
+  return 1
+}
+
+# Try the copy; if it fails, wait for credentials and try once more
+aws s3 cp s3://your-bucket/your-file /dest/path || {
+  wait_for_credentials && aws s3 cp s3://your-bucket/your-file /dest/path
+}
+
+
 # Install prerequisites
 apt-get update
 apt-get install -y unzip
@@ -12,12 +31,18 @@ chmod 600 /home/admin/.ssh/authorized_keys
 # Set up terraria server
 useradd -r -md ${terraria_root_dir} terraria
 
+# Set up terraria
 pushd ${terraria_root_dir}
+# Download and set up server
 wget https://terraria.org/api/download/pc-dedicated-server/terraria-server-${terraria_version}.zip
 unzip terraria-server-${terraria_version}.zip
 chmod 700 ${terraria_version}/Linux/TerrariaServer.bin.x86_64
+# Fetch existing worlds
 mkdir Worlds
-aws s3 cp s3://${s3_bucket}/${terraria_config_world_name}.wld Worlds/${terraria_config_world_name}.wld
+aws s3 cp s3://${s3_bucket}/${terraria_config_world_name}.wld Worlds/${terraria_config_world_name}.wld || {
+  wait_for_credentials && aws s3 cp s3://${s3_bucket}/${terraria_config_world_name}.wld Worlds/${terraria_config_world_name}.wld
+}
+# Create server config file
 cat << EOF > ${terraria_version}/Linux/server.config
 world=${terraria_root_dir}/Worlds/${terraria_config_world_name}.wld
 autocreate=${terraria_config_autocreate}
