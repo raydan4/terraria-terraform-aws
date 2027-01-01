@@ -1,6 +1,6 @@
 locals {
   sanitized_world_name = trim(
-    regexreplace(lower(var.terraria_config_world_name), "[^a-z0-9]+", "-"),
+    replace(lower(var.terraria_config_world_name), "/[^a-z0-9]+/", "-"),
     "-"
   )
 }
