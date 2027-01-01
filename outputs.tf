@@ -1,6 +1,6 @@
 output "terraria_server_hostname" {
     description = "DNS name for the terraria server"
-    value = cloudflare_dns_record.terraria_dns
+    value = cloudflare_dns_record.terraria_dns.name
 }
 
 output "terraria_server_public_ip" {
