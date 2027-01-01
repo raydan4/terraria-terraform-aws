@@ -11,6 +11,15 @@ variable "terraria_world_s3_bucket" {
   type = string
 }
 
+# Cloudflare Options
+variable "cloudflare_api_token" {
+  type = string
+}
+
+variable "cloudflare_zone_id" {
+  type = string
+}
+
 # Terraria Server Options
 variable "terraria_root_dir" {
   type = string

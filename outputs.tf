@@ -1,3 +1,8 @@
+output "terraria_server_hostname" {
+    description = "DNS name for the terraria server"
+    value = cloudflare_dns_record.terraria_dns
+}
+
 output "terraria_server_public_ip" {
     description = "Public IP of terraria server"
     value = aws_instance.terraria_server.public_ip
